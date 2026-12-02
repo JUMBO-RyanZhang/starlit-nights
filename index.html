@@ -22,7 +22,7 @@
 <meta property="og:type"        content="website">
 <meta property="og:title"       content="星野微醺，拾光有你">
 <meta property="og:description" content="兩天一夜，走進苗栗三義的山城夜色。01/16–01/17 · 2027">
-<meta property="og:image"       content="https://jumbo-ryanzhang.github.io/starlit-nights/images/hero-tent.jpg">
+<meta property="og:image"       content="https://jumbo-ryanzhang.github.io/starlit-nights/images/og-cover.jpg">
 <meta property="og:url"         content="https://jumbo-ryanzhang.github.io/starlit-nights/">
 <meta name="twitter:card"       content="summary_large_image">
 
@@ -144,16 +144,16 @@ section{
 }
 .hero-bg{
   position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(13,27,61,0.35) 0%,rgba(13,27,61,0.5) 40%,rgba(13,27,61,0.85) 70%,rgba(13,27,61,0.98) 100%);
+  /* 上方略壓暗讓標題好讀，中下段透出帳篷燈光，最底部漸層接到下一區 */
+  background:linear-gradient(180deg,rgba(13,27,61,0.45) 0%,rgba(13,27,61,0.25) 45%,rgba(13,27,61,0.1) 75%,rgba(13,27,61,0.75) 94%,rgba(13,27,61,1) 100%);
   z-index:0;
 }
 .hero-bg-img{
   position:absolute;inset:0;width:100%;height:100%;
-  object-fit:cover;object-position:center;
-  z-index:-1;opacity:0.65;
+  object-fit:cover;object-position:52% bottom;
+  z-index:-1;opacity:0.95;
 }
-/* 電腦版背景往下對齊，讓帳篷露出來 */
-@media(min-width:768px){.hero-bg-img{object-position:center 74%}}
+@media(min-width:768px){.hero-bg-img{object-position:center bottom}}
 .hero-inner{
   position:relative;z-index:2;
   text-align:center;
@@ -1034,7 +1034,7 @@ button:focus-visible{
 <!-- ============ HERO ============ -->
 <section id="hero">
   <div class="hero-bg">
-    <img class="hero-bg-img" src="images/hero-tent.jpg" alt="" aria-hidden="true" loading="eager">
+    <img class="hero-bg-img" src="images/hero-bg.webp" alt="" aria-hidden="true" loading="eager" fetchpriority="high">
   </div>
 <div class="hero-inner">
     <div class="hero-badge"><span><span class="y">2027</span> · 1/16 (六) — 1/17 (日)</span></div>
