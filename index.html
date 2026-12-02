@@ -111,7 +111,8 @@ section{
 @media(max-width:767px){section{padding:56px 16px}}
 @media(min-width:768px){section{padding:80px 20px}}
 
-#hero{min-height:100vh;min-height:100dvh}
+/* 用 svh（網址列展開時的高度，固定不變）：dvh 會隨 iPhone 網址列伸縮改變高度，滑到底時頁面會被往上拉 */
+#hero{min-height:100vh;min-height:100svh}
 
 /* === Poetic Lead & Headings === */
 .poetic-lead{
@@ -135,7 +136,7 @@ section{
    ============================================================ */
 #hero{
   max-width:100%;width:100%;
-  min-height:100vh;min-height:100dvh;
+  min-height:100vh;min-height:100svh;
   padding:0;
   position:relative;overflow:hidden;
   display:flex;flex-direction:column;
@@ -1723,8 +1724,11 @@ button:focus-visible{
   syncScheduleHeight();
   window.addEventListener('load', syncScheduleHeight);
   if(document.fonts) document.fonts.ready.then(syncScheduleHeight);
-  var scheduleResizeTimer = null;
+  var scheduleResizeTimer = null, scheduleLastW = window.innerWidth;
   window.addEventListener('resize', function(){
+    /* 手機網址列伸縮也會觸發 resize，只有寬度變了才重新量高度 */
+    if(window.innerWidth === scheduleLastW) return;
+    scheduleLastW = window.innerWidth;
     clearTimeout(scheduleResizeTimer);
     scheduleResizeTimer = setTimeout(syncScheduleHeight, 200);
   });
