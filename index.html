@@ -416,22 +416,20 @@ filter:
   box-shadow:0 0 12px rgba(217,161,93,0.35);
 }
 @media(max-width:767px){
+  /* 手機：5 顆按鈕排成兩列（接駁 2 顆一列、帳篷與竹筒飯 3 顆一列），全部看得到，不需左右滑 */
   .chart-switch-tabs{
-    flex-wrap:nowrap;
-    justify-content:flex-start;
-    overflow-x:auto;
-    -webkit-overflow-scrolling:touch;
-    scrollbar-width:none;
-    -ms-overflow-style:none;
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
     gap:8px;
-    padding:4px 2px;
+    padding:0;
   }
-  .chart-switch-tabs::-webkit-scrollbar{display:none}
   .chart-tab-btn{
-    flex-shrink:0;
+    grid-column:span 2;
     white-space:nowrap;
-    padding:8px 16px;
+    padding:8px 4px;
+    font-size:0.9rem;
   }
+  .chart-tab-btn:nth-child(-n+2){grid-column:span 3}
 }
 .chart-blocks-wrapper{width:100%}
 .chart-block{display:none}
