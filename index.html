@@ -144,14 +144,16 @@ section{
 }
 .hero-bg{
   position:absolute;inset:0;
-  /* 上方略壓暗讓標題好讀，中下段透出帳篷燈光，最底部漸層接到下一區 */
-  background:linear-gradient(180deg,rgba(13,27,61,0.45) 0%,rgba(13,27,61,0.25) 45%,rgba(13,27,61,0.1) 75%,rgba(13,27,61,0.75) 94%,rgba(13,27,61,1) 100%);
+  /* 背景圖本身已偏暗：上方輕壓讓標題好讀，最底部漸層接到下一區 */
+  background:linear-gradient(180deg,rgba(13,27,61,0.3) 0%,rgba(13,27,61,0.12) 45%,rgba(13,27,61,0.05) 75%,rgba(13,27,61,0.7) 94%,rgba(13,27,61,1) 100%);
   z-index:0;
 }
+.hero-bg picture{display:contents}
 .hero-bg-img{
   position:absolute;inset:0;width:100%;height:100%;
-  object-fit:cover;object-position:52% bottom;
-  z-index:-1;opacity:0.95;
+  /* 手機用直式圖，靠右對齊讓右下帳篷不被裁切 */
+  object-fit:cover;object-position:right bottom;
+  z-index:-1;
 }
 @media(min-width:768px){.hero-bg-img{object-position:center bottom}}
 .hero-inner{
@@ -1034,7 +1036,10 @@ button:focus-visible{
 <!-- ============ HERO ============ -->
 <section id="hero">
   <div class="hero-bg">
-    <img class="hero-bg-img" src="images/hero-bg.webp" alt="" aria-hidden="true" loading="eager" fetchpriority="high">
+    <picture>
+  <source media="(max-width:767px)" srcset="images/hero-bg-m.webp">
+  <img class="hero-bg-img" src="images/hero-bg.webp" alt="" aria-hidden="true" loading="eager" fetchpriority="high">
+</picture>
   </div>
 <div class="hero-inner">
     <div class="hero-badge"><span><span class="y">2027</span> · 1/16 (六) — 1/17 (日)</span></div>
