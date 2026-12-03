@@ -545,12 +545,21 @@ section{
 .closing-visual{position:relative;width:100%;max-width:960px;margin:0 auto;border-radius:16px;overflow:hidden;
   border:1px solid rgba(217,161,93,0.2);box-shadow:0 10px 40px rgba(0,0,0,0.45);aspect-ratio:16/8}
 .closing-visual img{width:100%;height:100%;object-fit:cover;display:block}
+/* 結尾兩行用清松手寫體（OFL 授權），fonts/ 內只含用到的字；改字要重新切字（見 README） */
+@font-face{font-family:'JasonClosing';src:url('fonts/jason-handwriting-closing.woff2') format('woff2');font-display:swap}
 /* 文字放在上方夜空，下方營火人物保持乾淨 */
 .closing-text{position:absolute;left:0;right:0;top:0;padding:clamp(22px,6%,48px) 20px 64px;text-align:center;
   background:linear-gradient(to bottom,rgba(13,27,61,0.55),rgba(13,27,61,0))}
-.closing-line{font-family:'LXGW WenKai TC',cursive;color:#E2BD7F;font-size:clamp(1.3rem,4vw,2rem);letter-spacing:0.08em;text-shadow:0 1px 3px rgba(8,16,38,0.8),0 0 16px rgba(8,16,38,0.6)}
-.closing-sub{margin-top:8px;font-size:0.9rem;color:rgba(248,243,232,0.92);letter-spacing:0.2em;text-shadow:0 1px 3px rgba(8,16,38,0.85)}
+.closing-line{font-family:'JasonClosing','LXGW WenKai TC',sans-serif;color:#E2BD7F;font-size:clamp(1.35rem,4vw,2.05rem);letter-spacing:0.08em;text-shadow:0 1px 3px rgba(8,16,38,0.8),0 0 16px rgba(8,16,38,0.6)}
+.closing-sub{font-family:'JasonClosing','Noto Sans TC',sans-serif;margin-top:8px;font-size:0.95rem;color:rgba(248,243,232,0.92);letter-spacing:0.2em;text-shadow:0 1px 3px rgba(8,16,38,0.85)}
 @media(max-width:640px){.closing-visual{aspect-ratio:4/5}}
+/* 結尾的「！」與愛心：流星驚嘆號、帶星芒的愛心 */
+.closing-mark{display:inline-block;vertical-align:-0.12em;margin-left:0.12em;overflow:visible}
+.closing-mark.bang{width:0.55em;height:1.12em}
+.closing-mark.heart{width:1.35em;height:1.25em;margin-left:0.3em;vertical-align:-0.28em}
+.closing-mark .twinkle{transform-box:fill-box;transform-origin:center;animation:closingTwinkle 2.4s ease-in-out infinite}
+@keyframes closingTwinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.7)}}
+@media (prefers-reduced-motion:reduce){.closing-mark .twinkle{animation:none}}
 
 /* === 首頁往下滑提示 === */
 .scroll-hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:2px;
@@ -1305,6 +1314,7 @@ button:focus-visible{
           1/16 (六) 兩梯次
           <p>第一梯 14:00 · 第二梯 14:40</p>
           <p>每梯約 1.5 小時，請提早 10 分鐘集合</p>
+          <p>17:15–18:15 至「拾光航站」服務台領取竹筒飯</p>
         </div>
         <div class="craft-meta-item">
           <strong>體驗地點</strong>
@@ -1369,6 +1379,7 @@ button:focus-visible{
             </div>
             <p class="tl-content">從親手鋸竹開始，完成屬於自己的竹筒飯野趣美味，每梯約 1.5 小時。</p>
             <p class="tl-tip">✦ 已截止報名，梯次名單請見「拾光名冊」，請提早 10 分鐘到晴雨教室集合。</p>
+            <p class="tl-tip">✦ 竹筒飯會統一蒸熟，17:15–18:15 請到「拾光航站」服務台領取。</p>
           </div>
           <div class="tl-item">
             <div class="tl-dot"></div>
@@ -1394,6 +1405,14 @@ button:focus-visible{
               <span class="tl-label">晚餐 · 美食開吃 ＆ 微醺 · Cheers Time</span>
             </div>
             <p class="tl-content">餐車、外燴、點心陸續登場，今晚想吃什麼自己選！特調與啤酒就緒，星光下輕鬆碰個杯！</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-header">
+              <span class="tl-time">17:45 — 18:45</span>
+              <span class="tl-label">派對 · 微醺互動時間</span>
+            </div>
+            <p class="tl-content">主持人帶大家一起熱鬧起來，要玩什麼？留到現場揭曉！</p>
           </div>
           <div class="tl-item">
             <div class="tl-dot"></div>
@@ -1435,9 +1454,10 @@ button:focus-visible{
             <div class="tl-dot"></div>
             <div class="tl-header">
               <span class="tl-time">08:00 — 11:30</span>
-              <span class="tl-label">上午 · 自由時光</span>
+              <span class="tl-label">上午 · 自由時光 ＆ 退房</span>
             </div>
             <p class="tl-content">散散步、拍拍照、整理行李，把最後的露營慢步調留給自己。</p>
+            <p class="tl-tip">✦ 自行返程的同仁，請在 11:30 前到「拾光航站」服務台完成退房簽到。</p>
           </div>
           <div class="tl-item">
             <div class="tl-dot"></div>
@@ -1551,11 +1571,11 @@ button:focus-visible{
     </div>
     <div class="card notice-card">
       <div class="notice-title"><span class="notice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21V7l8-3v17z"/><path d="M8 12h8"/></svg></span>竹筒飯 DIY 已截止報名</div>
-      <p class="notice-text">第一梯 14:00、第二梯 14:40，名單請見「拾光名冊」。請依梯次提早 10 分鐘到下營區晴雨教室集合。</p>
+      <p class="notice-text">第一梯 14:00、第二梯 14:40，名單請見「拾光名冊」。請依梯次提早 10 分鐘到下營區晴雨教室集合。竹筒飯統一蒸熟後，17:15–18:15 到「拾光航站」服務台領取。</p>
     </div>
     <div class="card notice-card">
       <div class="notice-title"><span class="notice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>退房簽到手續</div>
-      <p class="notice-text">Day 2 返程前（不論自行開車或搭乘接駁車），請務必至「拾光航站」服務台辦理退房簽到。</p>
+      <p class="notice-text">Day 2 返程前（不論自行開車或搭乘接駁車），請務必至「拾光航站」服務台辦理退房簽到，最晚 11:30（搭接駁車的同仁請在 10:30 前完成）。</p>
     </div>
     <div class="card notice-card">
       <div class="notice-title"><span class="notice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.9 7l14.2 10M4.9 17L19.1 7"/></svg></span>冬季保暖與照明</div>
@@ -1564,6 +1584,10 @@ button:focus-visible{
     <div class="card notice-card">
       <div class="notice-title"><span class="notice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/></svg></span>園區小補給</div>
       <p class="notice-text">園區內鹿角咖啡 10:00–17:00 營業（自費），想來杯熱咖啡暖手可以多加利用。</p>
+    </div>
+    <div class="card notice-card">
+      <div class="notice-title"><span class="notice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span>夜間 23:00 截止</div>
+      <p class="notice-text">1/16 (六) 23:00 後停止供應飲用熱水，石茅屋盥洗也在 23:00 截止，請提早盥洗、裝好熱水。</p>
     </div>
   </div>
 
@@ -1574,8 +1598,8 @@ button:focus-visible{
   <figure class="closing-visual gs-reveal">
     <img src="images/ai-closing.webp" alt="營火旁的夥伴們一起仰望銀河與滿天星空" loading="lazy">
     <figcaption class="closing-text">
-      <p class="closing-line">1 / 16，我們在星空下見。</p>
-      <p class="closing-sub">把這兩天的光，一起收進回憶裡</p>
+      <p class="closing-line">1 / 16，我們星空下見<svg class="closing-mark bang" viewBox="0 0 12 32" role="img" aria-label="！"><defs><linearGradient id="bangTail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2BD7F" stop-opacity="0.55"/><stop offset="1" stop-color="#F2D9A6"/></linearGradient></defs><path d="M6 1.5c2.3 0 2.9 1.5 2.6 3.6L7.1 19.2c-.15 1.4-2.05 1.4-2.2 0L3.4 5.1C3.1 3 3.7 1.5 6 1.5z" fill="url(#bangTail)"/><path class="twinkle" d="M6 22.3Q6.6 26.4 10.7 27 6.6 27.6 6 31.7 5.4 27.6 1.3 27 5.4 26.4 6 22.3z" fill="#F6E3B8"/></svg></p>
+      <p class="closing-sub">把這兩天的光，一起收進回憶裡<svg class="closing-mark heart" viewBox="0 0 26 24" role="img" aria-label="愛心"><path d="M12 21.5C5.2 16.6 1.5 13 1.5 8.4 1.5 5.4 3.8 3 6.7 3c2.2 0 4 1.2 5.3 3.2C13.3 4.2 15.1 3 17.3 3c2.9 0 5.2 2.4 5.2 5.4 0 4.6-3.7 8.2-10.5 13.1z" fill="#E2BD7F"/><path d="M8.2 7.2c-1.2.3-2 1.2-2.2 2.4" stroke="#FFF4DC" stroke-width="1.3" stroke-linecap="round" fill="none" opacity=".8"/><path class="twinkle" d="M22.5 0.5Q22.9 2.9 25.3 3.3 22.9 3.7 22.5 6.1 22.1 3.7 19.7 3.3 22.1 2.9 22.5 0.5z" fill="#F6E3B8"/></svg></p>
     </figcaption>
   </figure>
 </section>
