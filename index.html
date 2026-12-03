@@ -145,8 +145,14 @@ section{
 .hero-bg{
   position:absolute;inset:0;
   /* 背景圖本身已偏暗：上方輕壓讓標題好讀，最底部漸層接到下一區 */
-  background:linear-gradient(180deg,rgba(13,27,61,0.3) 0%,rgba(13,27,61,0.12) 45%,rgba(13,27,61,0.05) 75%,rgba(13,27,61,0.7) 94%,rgba(13,27,61,1) 100%);
+  /* 標題後方加一圈柔和暗區，避免亮霧和山稜吃掉字 */
+  background:radial-gradient(ellipse 58% 36% at 50% 52%,rgba(8,16,38,0.72) 0%,rgba(8,16,38,0.5) 55%,rgba(8,16,38,0) 100%),linear-gradient(180deg,rgba(13,27,61,0.3) 0%,rgba(13,27,61,0.18) 45%,rgba(13,27,61,0.1) 75%,rgba(13,27,61,0.7) 94%,rgba(13,27,61,1) 100%);
   z-index:0;
+}
+.hero-bg::after{
+  /* 疊在背景圖上方（img 的 z-index:-1 會蓋過 .hero-bg 自己的 background）：標題後方壓暗 */
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 34% at 50% 50%,rgba(8,16,38,0.6) 0%,rgba(8,16,38,0.4) 55%,rgba(8,16,38,0) 100%);
 }
 .hero-bg picture{display:contents}
 .hero-bg-img{
@@ -243,11 +249,10 @@ section{
   max-width: clamp(290px, 84vw, 640px);
   height: auto;
   display: block;
-  /* 中文暖白字＋金色光暈 */
+  /* 細深色描邊讓輪廓清楚，外圈只留很淡的金光 */
   filter:
-    drop-shadow(0 0 1px rgba(248, 243, 232, 0.6))
-    drop-shadow(0 0 3px rgba(217, 161, 93, 0.7))
-    drop-shadow(0 0 18px rgba(217, 161, 93, 0.35));
+    drop-shadow(0 1px 2px rgba(8, 16, 38, 0.75))
+    drop-shadow(0 0 14px rgba(226, 189, 127, 0.16));
 }
 @media (max-width: 767px) {
   .hero-inner {
@@ -540,10 +545,11 @@ section{
 .closing-visual{position:relative;width:100%;max-width:960px;margin:0 auto;border-radius:16px;overflow:hidden;
   border:1px solid rgba(217,161,93,0.2);box-shadow:0 10px 40px rgba(0,0,0,0.45);aspect-ratio:16/8}
 .closing-visual img{width:100%;height:100%;object-fit:cover;display:block}
-.closing-text{position:absolute;left:0;right:0;bottom:0;padding:48px 20px 26px;text-align:center;
-  background:linear-gradient(to top,rgba(13,27,61,0.92),rgba(13,27,61,0))}
-.closing-line{font-family:'LXGW WenKai TC',cursive;color:#D9A15D;font-size:clamp(1.3rem,4vw,2rem);letter-spacing:0.08em}
-.closing-sub{margin-top:6px;font-size:0.85rem;color:rgba(248,243,232,0.75);letter-spacing:0.2em}
+/* 文字放在上方夜空，下方營火人物保持乾淨 */
+.closing-text{position:absolute;left:0;right:0;top:0;padding:clamp(22px,6%,48px) 20px 64px;text-align:center;
+  background:linear-gradient(to bottom,rgba(13,27,61,0.55),rgba(13,27,61,0))}
+.closing-line{font-family:'LXGW WenKai TC',cursive;color:#E2BD7F;font-size:clamp(1.3rem,4vw,2rem);letter-spacing:0.08em;text-shadow:0 1px 3px rgba(8,16,38,0.8),0 0 16px rgba(8,16,38,0.6)}
+.closing-sub{margin-top:8px;font-size:0.9rem;color:rgba(248,243,232,0.92);letter-spacing:0.2em;text-shadow:0 1px 3px rgba(8,16,38,0.85)}
 @media(max-width:640px){.closing-visual{aspect-ratio:4/5}}
 
 /* === 首頁往下滑提示 === */
@@ -1199,10 +1205,10 @@ button:focus-visible{
           <div class="highlight-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 21h8m-4-4v4M6 4h12l-2 9H8L6 4z"/></svg>
           </div>
-          <div class="highlight-title">微醺派對 &amp; 啤酒遊戲</div>
+          <div class="highlight-title">微醺互動派對</div>
         </div>
         <span class="highlight-time">17:00 起</span>
-        <p class="highlight-desc">星空下的 Cheers Time！行動酒吧端出特調與啤酒，搭配超嗨啤酒互動挑戰，一起舉杯乾杯！</p>
+        <p class="highlight-desc">星空下的 Cheers Time！行動酒吧準備了特調與啤酒，一起舉杯，享受星空下的微醺時光。</p>
         <span class="highlight-more">看更多 ›</span>
       </div>
     </div>
@@ -1237,8 +1243,8 @@ button:focus-visible{
   </div>
   <div data-detail-source="detail-party" hidden>
     <img class="detail-img" src="images/hl-party.webp" alt="" loading="lazy">
-    <h3 class="detail-title">微醺派對 &amp; 啤酒遊戲</h3>
-    <p class="detail-desc">當夜幕低垂、星光灑落，就是微醺派對的開場時刻。行動酒吧調好特調、備好啤酒，搭配一場又一場歡樂刺激的啤酒互動遊戲，讓平常拘謹的距離，在笑聲與乾杯聲中悄悄拉近。</p>
+    <h3 class="detail-title">微醺互動派對</h3>
+    <p class="detail-desc">當夜幕低垂、星光灑落，就是微醺派對的開場時刻。行動酒吧調好特調、備好啤酒，讓平常拘謹的距離，在笑聲與乾杯聲中悄悄拉近。今晚還藏了什麼互動驚喜？留到現場揭曉！</p>
     <ul class="detail-list">
       <li>時間：17:00 起</li>
       <li>不喝酒的夥伴與小朋友，也有其他飲品可以選</li>
